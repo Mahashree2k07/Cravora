@@ -38,3 +38,4 @@ pnpm dev                      # http://localhost:3000
 ```
 
 Default admin seed credentials can be configured via `OPS_ADMIN_USERNAME`, `OPS_ADMIN_EMAIL`, and `OPS_ADMIN_PASSWORD` in `.env` before running `pnpm db:seed`.
+
