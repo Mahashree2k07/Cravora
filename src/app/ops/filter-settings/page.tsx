@@ -73,6 +73,7 @@ export default function OpsFilterSettingsPage() {
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("cuisine");
   const [search, setSearch] = useState("");
   const [newOptionName, setNewOptionName] = useState("");
+  const [showAddHint, setShowAddHint] = useState(false);
   const [sort, setSort] = useState<
     SortState<"order" | "label" | "items" | "createdAt" | "enabled">
   >(null);
@@ -313,14 +314,32 @@ export default function OpsFilterSettingsPage() {
               value={newOptionName}
               onChange={(e) => setNewOptionName(e.target.value)}
             />
-            <button
-              type="button"
-              className="ops-btn"
-              disabled={saving || !newOptionName.trim()}
-              onClick={handleAddOption}
+            <span
+              className="ops-add-wrap"
+              onClick={() => {
+                if (!newOptionName.trim()) {
+                  setShowAddHint(true);
+                  window.setTimeout(() => setShowAddHint(false), 2500);
+                }
+              }}
             >
-              + Add Option
-            </button>
+              <button
+                type="button"
+                className="ops-btn"
+                disabled={saving || !newOptionName.trim()}
+                onClick={handleAddOption}
+              >
+                + Add Option
+              </button>
+              {!newOptionName.trim() && (
+                <span
+                  role="tooltip"
+                  className={`ops-add-tip${showAddHint ? " show" : ""}`}
+                >
+                  Type a new option name first
+                </span>
+              )}
+            </span>
           </div>
         </div>
 
