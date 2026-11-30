@@ -8450,3 +8450,42 @@ body {
     right: auto;
   }
 }
+
+/* MOBILE HEADER: keep logo left and Order Now + menu button pinned to the right edge.
+   The desktop 3-column grid (1fr auto 1fr) left the actions floating in the middle
+   once the desktop nav is hidden on phones. */
+@media (max-width: 768px) {
+  .site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .site-header .logo {
+    min-width: 0;
+  }
+
+  .site-header .header-actions {
+    margin-left: auto;
+    justify-self: auto;
+  }
+
+  .site-header .header-actions .btn {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header .logo {
+    font-size: 24px !important;
+    min-width: 0;
+  }
+
+  .site-header .header-actions .btn {
+    padding: 0 10px;
+  }
+}
