@@ -552,3 +552,75 @@
   background-color: #EAE6DF;
   color: #25271F;
 }
+
+/* Phones: one card per row instead of a sideways-scrolling table */
+@media (max-width: 600px) {
+  .tableWrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .table {
+    min-width: 0;
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table tbody tr {
+    display: block;
+    border: 1px solid #DCC9B3;
+    border-radius: 12px;
+    background: #fff;
+    padding: 4px 14px;
+  }
+
+  .table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid #eee5db;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .table td:first-child {
+    border-top: 0;
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    color: #766D63;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .table td .cancelReasonText {
+    margin: 4px 0 0;
+    text-align: right;
+  }
+
+  .table tbody tr.detailsRow {
+    padding: 0;
+    margin-top: -6px;
+  }
+
+  .detailsRow td {
+    display: block;
+    padding: 14px;
+    text-align: left;
+  }
+}

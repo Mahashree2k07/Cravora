@@ -461,24 +461,24 @@ export default function MyActivityPage() {
                           {visibleOrders.map((order) => (
                             <Fragment key={order.id}>
                               <tr>
-                                <td className={styles.orderId}>
+                                <td data-label="Order ID" className={styles.orderId}>
                                   {order.orderNumber}
                                 </td>
 
-                                <td>{formatDate(order.date)}</td>
+                                <td data-label="Date">{formatDate(order.date)}</td>
 
-                                <td>
+                                <td data-label="Items">
                                   {order.items.reduce(
                                     (sum, item) => sum + item.quantity,
                                     0
                                   )}
                                 </td>
 
-                                <td>
+                                <td data-label="Total">
                                   {formatMoney(order.total, order.currency)}
                                 </td>
 
-                                <td>
+                                <td data-label="Status">
                                   <span
                                     className={`${styles.status} ${statusClass(
                                       order.status
@@ -494,7 +494,7 @@ export default function MyActivityPage() {
                                     )}
                                 </td>
 
-                                <td>
+                                <td data-label="Details">
                                   <button
                                     className={styles.viewButton}
                                     aria-label={`View details for ${order.orderNumber}`}
@@ -660,23 +660,23 @@ export default function MyActivityPage() {
                         <tbody>
                           {filteredReservations.map((reservation) => (
                             <tr key={reservation.id}>
-                              <td className={styles.orderId}>
+                              <td data-label="Booking ID" className={styles.orderId}>
                                 {reservation.bookingNumber}
                               </td>
 
-                              <td>
+                              <td data-label="Date">
                                 {formatDate(reservation.reservationDate)}
                               </td>
 
-                              <td>
+                              <td data-label="Time">
                                 {formatTime(reservation.reservationTime)}
                               </td>
 
-                              <td>{reservation.guests}</td>
+                              <td data-label="Guests">{reservation.guests}</td>
 
-                              <td>{reservation.seatingPreference}</td>
+                              <td data-label="Seating">{reservation.seatingPreference}</td>
 
-                              <td>
+                              <td data-label="Status">
                                 <span
                                   className={`${styles.status} ${statusClass(
                                     reservation.status
