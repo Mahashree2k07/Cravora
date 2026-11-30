@@ -586,7 +586,7 @@ const downloadBookingConfirmation = () => {
                         type="text"
                         id="booking-date"
                         name="date"
-                        placeholder="Select reservation date"
+                        placeholder="Select date"
                         value={displayDate(date)}
                         onClick={() => setCalendarOpen(!calendarOpen)}
                         readOnly
