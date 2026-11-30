@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { jsPDF } from "jspdf";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { usePublicSettings } from "@/components/PublicSettingsProvider";
 import {
@@ -475,28 +476,11 @@ const downloadBookingConfirmation = () => {
   return (
     <>
       {/* HEADER */}
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="/" className="logo">
-            cravora<span>.</span>
-          </a>
-
-          <nav className="main-nav">
-            <a href="/">Home</a>
-            <a href="/dining" className="active">Dining</a>
-            <a href="/order">Order Online</a>
-            <a href="/my-activity">My Activity</a>
-            <a href="/about">Our Story</a>
-            <a href="/contact">Contact</a>
-          </nav>
-
-          <div className="header-actions">
-            <a href="#reservation" className="btn btn-primary">
-              Reserve a Table
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        activePath="/dining"
+        actionHref="#reservation"
+        actionLabel="Reserve a Table"
+      />
 
       {/* RESERVATION SECTION */}
       <section className="reservation-section" id="reservation">

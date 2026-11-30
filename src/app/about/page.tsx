@@ -1,29 +1,13 @@
 
 import Image from "next/image";
 import styles from "./about.module.css";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function About() {
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="/" className="logo">cravora<span>.</span></a>
-
-          <nav className="main-nav">
-            <a href="/">Home</a>
-            <a href="/dining">Dining</a>
-            <a href="/order">Order Online</a>
-            <a href="/my-activity">My Activity</a>
-            <a href="/about" className="active">Our Story</a>
-            <a href="/contact">Contact</a>
-          </nav>
-
-          <div className="header-actions">
-            <a href="/order" className="btn btn-primary">Order Now</a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader activePath="/about" />
 
       <main className={styles.storyPage}>
         {/* INTRODUCTION */}

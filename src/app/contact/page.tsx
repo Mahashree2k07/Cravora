@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./contact.module.css";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { usePublicSettings } from "@/components/PublicSettingsProvider";
 import { EMAIL_DOT_COM_REGEX, formatTime12h } from "@/lib/public-settings";
@@ -97,26 +98,7 @@ export default function Contact() {
   return (
     <>
       {/* HEADER */}
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="/" className="logo">
-            cravora<span>.</span>
-          </a>
-
-          <nav className="main-nav">
-            <a href="/">Home</a>
-            <a href="/dining">Dining</a>
-            <a href="/order">Order Online</a>
-            <a href="/my-activity">My Activity</a>
-            <a href="/about">Our Story</a>
-            <a href="/contact" className="active">Contact</a>
-          </nav>
-
-          <div className="header-actions">
-            <a href="/order" className="btn btn-primary">Order Now</a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader activePath="/contact" />
 
       <main className={styles.contactPage}>
         {/* CONTACT INTRODUCTION */}

@@ -1,33 +1,13 @@
 
 import Image from "next/image";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Home() {
   return (
     <>
       {/* HEADER */}
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="/" className="logo">
-            cravora<span>.</span>
-          </a>
-
-          <nav className="main-nav">
-            <a href="/" className="active">Home</a>
-            <a href="/dining">Dining</a>
-            <a href="/order">Order Online</a>
-            <a href="/my-activity">My Activity</a>
-            <a href="/about">Our Story</a>
-            <a href="/contact">Contact</a>
-          </nav>
-
-          <div className="header-actions">
-            <a href="/order" className="btn btn-primary">
-              Order Now
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader activePath="/" />
 
       <main>
         {/* HERO SECTION */}

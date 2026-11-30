@@ -4,6 +4,7 @@
 import { Fragment, useMemo, useState, type FormEvent } from "react";
 import styles from "./my-activity.module.css";
 import CustomDropdown from "@/components/CustomDropdown";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EMAIL_DOT_COM_REGEX } from "@/lib/public-settings";
 
@@ -276,30 +277,7 @@ export default function MyActivityPage() {
   return (
     <>
       {/* Header */}
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="/" className="logo">
-            cravora<span>.</span>
-          </a>
-
-          <nav className="main-nav">
-            <a href="/">Home</a>
-            <a href="/dining">Dining</a>
-            <a href="/order">Order Online</a>
-            <a href="/my-activity" className="active" aria-current="page">
-              My Activity
-            </a>
-            <a href="/about">Our Story</a>
-            <a href="/contact">Contact</a>
-          </nav>
-
-          <div className="header-actions">
-            <a href="/order" className="btn btn-primary">
-              Order Now
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader activePath="/my-activity" />
 
       {/* Main content */}
       <main className={styles.page}>

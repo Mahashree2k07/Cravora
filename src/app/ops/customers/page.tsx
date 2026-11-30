@@ -18,7 +18,6 @@ type CustomerRow = {
   phone: string;
   totalOrders: number;
   totalSpentInr: number;
-  totalSpentUsd: number;
   reservationCount: number;
   firstSeen: string;
   lastSeen: string;
@@ -264,11 +263,8 @@ export default function OpsCustomersPage() {
               <strong>{selected.reservationCount}</strong>
             </div>
             <div className="ops-detail-row">
-              <span>Total Spent (INR / USD)</span>
-              <strong>
-                ₹{selected.totalSpentInr.toLocaleString("en-IN")} / $
-                {selected.totalSpentUsd.toFixed(2)}
-              </strong>
+              <span>Total Spent</span>
+              <strong>₹{selected.totalSpentInr.toLocaleString("en-IN")}</strong>
             </div>
             <div className="ops-detail-row">
               <span>Recent Order IDs</span>

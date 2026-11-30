@@ -4,14 +4,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-type OpsUser = {
-  id: string;
-  username: string;
-  email: string;
-  name: string;
-  role: string;
-};
-
 type OpsShellProps = {
   title: string;
   subtitle: string;
@@ -39,7 +31,6 @@ export function OpsShell({
 }: OpsShellProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [user, setUser] = useState<OpsUser | null>(null);
   const [checking, setChecking] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -65,10 +56,6 @@ export function OpsShell({
         if (res.status === 401) {
           router.replace("/ops/login");
           return;
-        }
-        if (res.ok) {
-          const data = await res.json();
-          if (!cancelled) setUser(data.user ?? null);
         }
       } catch {
         // Let individual pages show API errors if offline
@@ -184,18 +171,9 @@ export function OpsShell({
             </div>
           </div>
 
-          <div className="ops-header-actions">
-            {headerRight}
-            <div className="ops-admin-profile">
-              <div className="ops-admin-avatar">
-                {(user?.name || "A").charAt(0).toUpperCase()}
-              </div>
-              <div>
-                <h3>{user?.name || "Administrator"}</h3>
-                <span>{user?.role || "Admin"}</span>
-              </div>
-            </div>
-          </div>
+          {headerRight && (
+            <div className="ops-header-actions">{headerRight}</div>
+          )}
         </header>
 
         {checking ? (

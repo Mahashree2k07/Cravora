@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { usePublicSettings } from "@/components/PublicSettingsProvider";
 
@@ -130,28 +131,7 @@ export default function CartPage() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="/" className="logo">
-            cravora<span>.</span>
-          </a>
-
-          <nav className="main-nav">
-            <a href="/">Home</a>
-            <a href="/dining">Dining</a>
-            <a href="/order" className="active">Order Online</a>
-            <a href="/my-activity">My Activity</a>
-            <a href="/about">Our Story</a>
-            <a href="/contact">Contact</a>
-          </nav>
-
-          <div className="header-actions">
-            <a href="/order/cart" className="btn btn-primary">
-              Cart ({cartCount})
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader activePath="/order" cartCount={cartCount} />
 
       <main>
         <section className="container cart-heading">
