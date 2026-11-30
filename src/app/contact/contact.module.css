@@ -311,3 +311,39 @@
     padding: 21px;
   }
 }
+
+/* Phones: compact contact page */
+@media (max-width: 700px) {
+  .contactHero { padding: 26px 6% 14px; }
+  .contactHero h1 { font-size: 30px; margin: 6px 0; }
+  .contactHero > div > p:last-child { font-size: 13px; line-height: 1.5; }
+  .eyebrow { font-size: 10px; letter-spacing: 1.5px; }
+
+  .contactMain { padding: 8px 6% 32px; }
+  .contactLayout { gap: 14px; }
+  .infoColumn { gap: 10px; }
+  .infoCard { padding: 14px; }
+  .infoCard h2 { font-size: 16px; margin: 0 0 4px; }
+  .infoCard h3 { font-size: 13px; margin: 0 0 4px; }
+  .infoCard p { font-size: 12.5px; line-height: 1.5; margin: 0; }
+  .contactMetaList { margin-top: 10px; }
+  .contactMetaRow { padding: 7px 0; gap: 2px; font-size: 12.5px; }
+
+  .formColumn { padding: 16px 14px; }
+  .formHeading { margin-bottom: 12px; }
+  .formHeading h2 { font-size: 21px; margin: 4px 0; }
+  .formHeading > p:last-child { font-size: 12px; line-height: 1.4; margin: 0; }
+  .formGrid { gap: 10px; }
+  .formGroup { gap: 4px; }
+  .formGroup label { font-size: 12px; }
+  .formGroup input, .formGroup select { height: 38px; padding: 8px 10px; font-size: 13px; }
+  .formGroup textarea { min-height: 70px; height: 70px; padding: 8px 10px; }
+}
+
+@media (max-width: 700px) {
+  .contactMetaList { gap: 0; padding-top: 4px; }
+  .contactMetaRow { flex-direction: row; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid #DCC9B3; }
+  .contactMetaRow:last-child { border-bottom: 0; }
+  .contactMetaRow span { flex: 0 0 58px; font-size: 10px; }
+  .contactMetaRow a, .contactMetaRow strong { font-size: 12.5px; line-height: 1.35; }
+}
