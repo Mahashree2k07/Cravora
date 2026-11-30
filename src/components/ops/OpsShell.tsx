@@ -33,10 +33,6 @@ export function OpsShell({
   const router = useRouter();
   const [checking, setChecking] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
-    top: 64,
-    left: 14,
-  });
 
   useEffect(() => {
     setMenuOpen(false);
@@ -47,15 +43,8 @@ export function OpsShell({
     function handleKey(event: KeyboardEvent) {
       if (event.key === "Escape") setMenuOpen(false);
     }
-    function handleScroll() {
-      setMenuOpen(false);
-    }
     window.addEventListener("keydown", handleKey);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("keydown", handleKey);
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("keydown", handleKey);
   }, [menuOpen]);
 
   useEffect(() => {
@@ -106,10 +95,7 @@ export function OpsShell({
         />
       )}
 
-      <aside
-        className={`ops-sidebar${menuOpen ? " open" : ""}`}
-        style={{ "--ops-menu-top": `${menuPos.top}px`, "--ops-menu-left": `${menuPos.left}px` } as React.CSSProperties}
-      >
+      <aside className={`ops-sidebar${menuOpen ? " open" : ""}`}>
         <div className="ops-brand-row">
           <div className="ops-brand">
             <h2>Cravora</h2>
@@ -171,11 +157,7 @@ export function OpsShell({
               className="ops-mobile-menu-btn"
               aria-label="Open operations menu"
               aria-expanded={menuOpen}
-              onClick={(event) => {
-                const r = event.currentTarget.getBoundingClientRect();
-                setMenuPos({ top: Math.round(r.bottom + 6), left: Math.round(r.left) });
-                setMenuOpen((open) => !open);
-              }}
+              onClick={() => setMenuOpen(true)}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="4" y1="7" x2="20" y2="7" />

@@ -1568,41 +1568,20 @@
   }
 }
 
-/* Ops mobile menu: panel under the hamburger button, slides in from the left */
+/* Ops mobile menu: slim full-height panel that slides in from the left (matches the desktop sidebar) */
 @media (max-width: 860px) {
   .ops-sidebar {
-    position: fixed;
-    top: var(--ops-menu-top, 64px);
-    left: var(--ops-menu-left, 14px);
+    left: 0;
     right: auto;
-    bottom: auto;
-    width: min(260px, calc(100vw - 28px));
-    min-width: 0;
-    max-width: none;
-    max-height: calc(100vh - var(--ops-menu-top, 64px) - 16px);
-    padding: 8px;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(37, 39, 31, 0.35);
-    transform: translateX(-110%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    width: 210px;
+    min-width: 210px;
+    max-width: 80vw;
+    transform: translateX(-100%);
+    box-shadow: 8px 0 28px rgba(37, 39, 31, 0.28);
   }
 
   .ops-sidebar.open {
-    transform: none;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .ops-sidebar .ops-brand-row {
-    display: none;
-  }
-
-  .ops-sidebar-backdrop {
-    background: transparent;
+    transform: translateX(0);
   }
 }
 
