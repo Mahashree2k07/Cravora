@@ -7,6 +7,8 @@ import { TrashIcon } from "@/components/ops/OpsIcons";
 import {
   DEFAULT_DINING_DURATIONS,
   DEFAULT_SEATING_PREFERENCES,
+  DEFAULT_ORDER_STATUS_FILTERS,
+  DEFAULT_RESERVATION_STATUS_FILTERS,
   EMAIL_DOT_COM_REGEX,
   PHONE_10_REGEX,
   build12HourTimeOptions,
@@ -118,6 +120,14 @@ export default function OpsSettingsPage() {
   const [seatingPreferences, setSeatingPreferences] = useState<string[]>(
     DEFAULT_SEATING_PREFERENCES
   );
+  const [orderStatusFilters, setOrderStatusFilters] = useState<string[]>(
+    DEFAULT_ORDER_STATUS_FILTERS
+  );
+  const [reservationStatusFilters, setReservationStatusFilters] = useState<
+    string[]
+  >(DEFAULT_RESERVATION_STATUS_FILTERS);
+  const [newOrderFilter, setNewOrderFilter] = useState("");
+  const [newReservationFilter, setNewReservationFilter] = useState("");
   const [newDuration, setNewDuration] = useState("");
   const [newSeating, setNewSeating] = useState("");
   const [loading, setLoading] = useState(true);
@@ -168,6 +178,18 @@ export default function OpsSettingsPage() {
             data.settings.seatingPreferences.length > 0
           ) {
             setSeatingPreferences(data.settings.seatingPreferences);
+          }
+          if (
+            Array.isArray(data.settings.orderStatusFilters) &&
+            data.settings.orderStatusFilters.length > 0
+          ) {
+            setOrderStatusFilters(data.settings.orderStatusFilters);
+          }
+          if (
+            Array.isArray(data.settings.reservationStatusFilters) &&
+            data.settings.reservationStatusFilters.length > 0
+          ) {
+            setReservationStatusFilters(data.settings.reservationStatusFilters);
           }
         }
       })
@@ -226,6 +248,29 @@ export default function OpsSettingsPage() {
       return;
     }
 
+    const cleanedOrderFilters = orderStatusFilters
+      .map((v) => v.trim())
+      .filter(Boolean);
+    const cleanedReservationFilters = reservationStatusFilters
+      .map((v) => v.trim())
+      .filter(Boolean);
+
+    if (
+      cleanedOrderFilters.length === 0 ||
+      cleanedOrderFilters.length !== orderStatusFilters.length
+    ) {
+      setError("Please ensure all My Orders filter options are non-empty.");
+      return;
+    }
+
+    if (
+      cleanedReservationFilters.length === 0 ||
+      cleanedReservationFilters.length !== reservationStatusFilters.length
+    ) {
+      setError("Please ensure all My Reservations filter options are non-empty.");
+      return;
+    }
+
     setSaving(true);
     try {
       const res = await fetch("/api/ops/settings", {
@@ -243,12 +288,16 @@ export default function OpsSettingsPage() {
           acceptDiningReservations,
           diningDurations: cleanedDurations,
           seatingPreferences: cleanedSeating,
+          orderStatusFilters: cleanedOrderFilters,
+          reservationStatusFilters: cleanedReservationFilters,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Unable to save settings.");
       setDiningDurations(cleanedDurations);
       setSeatingPreferences(cleanedSeating);
+      setOrderStatusFilters(cleanedOrderFilters);
+      setReservationStatusFilters(cleanedReservationFilters);
       setMessage("All settings saved and synced across Cravora.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed.");
@@ -502,6 +551,58 @@ export default function OpsSettingsPage() {
               onDraftChange={setNewSeating}
               placeholder="e.g. Rooftop, Window seat"
               itemLabel="Seating Preference"
+            />
+          </section>
+          <div className="ops-settings-group-head">
+            <h2>My Activity</h2>
+            <p>
+              Filter dropdown options customers see on the My Activity page.
+              Each option matches the order or booking status with the same
+              name; the first option is the default.
+            </p>
+          </div>
+
+          <section className="ops-panel ops-settings-card">
+            <div className="ops-settings-card-head">
+              <div>
+                <h2>My Orders</h2>
+                <p>
+                  Edit, add, or remove the status filter choices on the My
+                  Orders tab.
+                </p>
+              </div>
+              <span className="ops-reflect-badge">My Activity</span>
+            </div>
+
+            <OptionListEditor
+              items={orderStatusFilters}
+              onChange={setOrderStatusFilters}
+              draft={newOrderFilter}
+              onDraftChange={setNewOrderFilter}
+              placeholder="e.g. Ready for pickup"
+              itemLabel="Order Filter"
+            />
+          </section>
+
+          <section className="ops-panel ops-settings-card">
+            <div className="ops-settings-card-head">
+              <div>
+                <h2>My Reservations</h2>
+                <p>
+                  Edit, add, or remove the status filter choices on the My
+                  Reservations tab.
+                </p>
+              </div>
+              <span className="ops-reflect-badge">My Activity</span>
+            </div>
+
+            <OptionListEditor
+              items={reservationStatusFilters}
+              onChange={setReservationStatusFilters}
+              draft={newReservationFilter}
+              onDraftChange={setNewReservationFilter}
+              placeholder="e.g. Seated"
+              itemLabel="Reservation Filter"
             />
           </section>
         </div>

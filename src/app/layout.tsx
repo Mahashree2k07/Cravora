@@ -38,6 +38,8 @@ async function loadInitialPublicSettings(): Promise<PublicRestaurantSettings> {
       acceptDiningReservations: settings.acceptDiningReservations,
       diningDurations: diningDropdowns.diningDurations,
       seatingPreferences: diningDropdowns.seatingPreferences,
+      orderStatusFilters: diningDropdowns.orderStatusFilters,
+      reservationStatusFilters: diningDropdowns.reservationStatusFilters,
     };
   } catch {
     return DEFAULT_PUBLIC_SETTINGS;

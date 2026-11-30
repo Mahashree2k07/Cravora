@@ -21,6 +21,20 @@ export const DEFAULT_SEATING_PREFERENCES = [
   "No preference",
 ];
 
+export const DEFAULT_ORDER_STATUS_FILTERS = [
+  "All Orders",
+  "Completed",
+  "Processing",
+  "Cancelled",
+];
+
+export const DEFAULT_RESERVATION_STATUS_FILTERS = [
+  "All Reservations",
+  "Confirmed",
+  "Processing",
+  "Cancelled",
+];
+
 export type PublicRestaurantSettings = {
   restaurantEmail: string;
   restaurantPhone: string;
@@ -33,6 +47,8 @@ export type PublicRestaurantSettings = {
   acceptDiningReservations: boolean;
   diningDurations?: string[];
   seatingPreferences?: string[];
+  orderStatusFilters?: string[];
+  reservationStatusFilters?: string[];
 };
 
 export const DEFAULT_PUBLIC_SETTINGS: PublicRestaurantSettings = {
@@ -47,6 +63,8 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicRestaurantSettings = {
   acceptDiningReservations: true,
   diningDurations: DEFAULT_DINING_DURATIONS,
   seatingPreferences: DEFAULT_SEATING_PREFERENCES,
+  orderStatusFilters: DEFAULT_ORDER_STATUS_FILTERS,
+  reservationStatusFilters: DEFAULT_RESERVATION_STATUS_FILTERS,
 };
 
 /** Parse an HH:MM 24-hour string into total minutes from midnight. */

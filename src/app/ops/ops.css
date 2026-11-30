@@ -1666,3 +1666,20 @@
     margin-left: -5px;
   }
 }
+
+.ops-settings-group-head {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+.ops-settings-group-head h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.ops-settings-group-head p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #766D63;
+}

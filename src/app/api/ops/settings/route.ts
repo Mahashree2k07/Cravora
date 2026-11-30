@@ -46,6 +46,16 @@ const updateSettingsSchema = z.object({
     .array(z.string().trim().min(1).max(80))
     .min(1)
     .optional(),
+  orderStatusFilters: z
+    .array(z.string().trim().min(1).max(60))
+    .min(1)
+    .max(12)
+    .optional(),
+  reservationStatusFilters: z
+    .array(z.string().trim().min(1).max(60))
+    .min(1)
+    .max(12)
+    .optional(),
   adminName: z.string().trim().min(2).max(150).optional(),
   adminEmail: z.string().email().max(255).optional(),
 });
@@ -80,6 +90,8 @@ export async function GET(request: NextRequest) {
         acceptDiningReservations: settings.acceptDiningReservations,
         diningDurations: diningDropdowns.diningDurations,
         seatingPreferences: diningDropdowns.seatingPreferences,
+        orderStatusFilters: diningDropdowns.orderStatusFilters,
+        reservationStatusFilters: diningDropdowns.reservationStatusFilters,
       },
       account: staff ?? {
         id: session.userId,
@@ -118,18 +130,29 @@ export async function PUT(request: NextRequest) {
     const existingFilterConfig = (currentSettings.customerFilterConfig ??
       {}) as Record<string, unknown>;
 
-    const updatedFilterConfig =
-      d.diningDurations !== undefined || d.seatingPreferences !== undefined
-        ? {
-            ...existingFilterConfig,
-            ...(d.diningDurations !== undefined
-              ? { diningDurations: d.diningDurations }
-              : {}),
-            ...(d.seatingPreferences !== undefined
-              ? { seatingPreferences: d.seatingPreferences }
-              : {}),
-          }
-        : undefined;
+    const hasListUpdate =
+      d.diningDurations !== undefined ||
+      d.seatingPreferences !== undefined ||
+      d.orderStatusFilters !== undefined ||
+      d.reservationStatusFilters !== undefined;
+
+    const updatedFilterConfig = hasListUpdate
+      ? {
+          ...existingFilterConfig,
+          ...(d.diningDurations !== undefined
+            ? { diningDurations: d.diningDurations }
+            : {}),
+          ...(d.seatingPreferences !== undefined
+            ? { seatingPreferences: d.seatingPreferences }
+            : {}),
+          ...(d.orderStatusFilters !== undefined
+            ? { orderStatusFilters: d.orderStatusFilters }
+            : {}),
+          ...(d.reservationStatusFilters !== undefined
+            ? { reservationStatusFilters: d.reservationStatusFilters }
+            : {}),
+        }
+      : undefined;
 
     const updatedSettings = await prisma.restaurantSetting.update({
       where: { id: 1 },

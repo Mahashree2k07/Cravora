@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import {
+  DEFAULT_ORDER_STATUS_FILTERS,
+  DEFAULT_RESERVATION_STATUS_FILTERS,
   DEFAULT_DINING_DURATIONS,
   DEFAULT_SEATING_PREFERENCES,
 } from "@/lib/public-settings";
@@ -118,10 +120,14 @@ export async function getResolvedFilterConfig(): Promise<CustomerFilterConfig> {
 export function getResolvedDiningDropdowns(rawConfig?: unknown): {
   diningDurations: string[];
   seatingPreferences: string[];
+  orderStatusFilters: string[];
+  reservationStatusFilters: string[];
 } {
   const cfg = (rawConfig ?? {}) as {
     diningDurations?: unknown;
     seatingPreferences?: unknown;
+    orderStatusFilters?: unknown;
+    reservationStatusFilters?: unknown;
   };
 
   const normalizeList = (val: unknown, fallback: string[]) => {
@@ -138,6 +144,14 @@ export function getResolvedDiningDropdowns(rawConfig?: unknown): {
     seatingPreferences: normalizeList(
       cfg.seatingPreferences,
       DEFAULT_SEATING_PREFERENCES
+    ),
+    orderStatusFilters: normalizeList(
+      cfg.orderStatusFilters,
+      DEFAULT_ORDER_STATUS_FILTERS
+    ),
+    reservationStatusFilters: normalizeList(
+      cfg.reservationStatusFilters,
+      DEFAULT_RESERVATION_STATUS_FILTERS
     ),
   };
 }

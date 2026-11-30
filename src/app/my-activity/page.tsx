@@ -6,7 +6,12 @@ import styles from "./my-activity.module.css";
 import CustomDropdown from "@/components/CustomDropdown";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { EMAIL_DOT_COM_REGEX } from "@/lib/public-settings";
+import {
+  DEFAULT_ORDER_STATUS_FILTERS,
+  DEFAULT_RESERVATION_STATUS_FILTERS,
+  EMAIL_DOT_COM_REGEX,
+} from "@/lib/public-settings";
+import { usePublicSettings } from "@/components/PublicSettingsProvider";
 
 type OrderItem = {
   id: string;
@@ -69,6 +74,17 @@ const formatMoney = (amount: number, currency: string) =>
 const displayStatus = (status: string) =>
   status.toLowerCase() === "pending" ? "Processing" : status;
 
+const toFilterOptions = (labels: string[]) =>
+  labels.map((label) => ({ value: label.trim().toLowerCase(), label }));
+
+const isAllOption = (value: string) => /^all\b/.test(value);
+
+const statusMatches = (status: string, filter: string) => {
+  const normalized = status.toLowerCase();
+  const shown = displayStatus(status).toLowerCase();
+  return normalized === filter || shown === filter;
+};
+
 const statusClass = (status: string) => {
   const value = status.toLowerCase();
 
@@ -95,11 +111,33 @@ export default function MyActivityPage() {
 
   // Order search and filter
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const publicSettings = usePublicSettings();
+  const orderFilterOptions = useMemo(
+    () =>
+      toFilterOptions(
+        publicSettings.orderStatusFilters?.length
+          ? publicSettings.orderStatusFilters
+          : DEFAULT_ORDER_STATUS_FILTERS
+      ),
+    [publicSettings.orderStatusFilters]
+  );
+  const reservationFilterOptions = useMemo(
+    () =>
+      toFilterOptions(
+        publicSettings.reservationStatusFilters?.length
+          ? publicSettings.reservationStatusFilters
+          : DEFAULT_RESERVATION_STATUS_FILTERS
+      ),
+    [publicSettings.reservationStatusFilters]
+  );
+  const [statusFilterChoice, setStatusFilter] = useState("");
+  const statusFilter = statusFilterChoice || orderFilterOptions[0].value;
 
   // Reservation search and filter
   const [reservationSearch, setReservationSearch] = useState("");
-  const [reservationStatusFilter, setReservationStatusFilter] = useState("all");
+  const [reservationStatusChoice, setReservationStatusFilter] = useState("");
+  const reservationStatusFilter =
+    reservationStatusChoice || reservationFilterOptions[0].value;
 
   const [page, setPage] = useState(1);
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
@@ -113,13 +151,8 @@ export default function MyActivityPage() {
         .toLowerCase()
         .includes(search.trim().toLowerCase());
 
-      const normalized = order.status.toLowerCase();
-
       const matchesStatus =
-        statusFilter === "all" ||
-        (statusFilter === "processing" &&
-          (normalized === "processing" || normalized === "pending")) ||
-        normalized === statusFilter;
+        isAllOption(statusFilter) || statusMatches(order.status, statusFilter);
 
       return matchesSearch && matchesStatus;
     });
@@ -137,13 +170,9 @@ export default function MyActivityPage() {
         formatDate(reservation.reservationDate).toLowerCase().includes(query) ||
         formatTime(reservation.reservationTime).toLowerCase().includes(query);
 
-      const normalized = reservation.status.toLowerCase();
-
       const matchesStatus =
-        reservationStatusFilter === "all" ||
-        (reservationStatusFilter === "processing" &&
-          (normalized === "processing" || normalized === "pending")) ||
-        normalized === reservationStatusFilter;
+        isAllOption(reservationStatusFilter) ||
+        statusMatches(reservation.status, reservationStatusFilter);
 
       return matchesSearch && matchesStatus;
     });
@@ -424,12 +453,7 @@ export default function MyActivityPage() {
                         setStatusFilter(value);
                         setPage(1);
                       }}
-                      options={[
-                        { value: "all", label: "All Orders" },
-                        { value: "completed", label: "Completed" },
-                        { value: "processing", label: "Processing" },
-                        { value: "cancelled", label: "Cancelled" },
-                      ]}
+                      options={orderFilterOptions}
                     />
                   </div>
 
@@ -623,12 +647,7 @@ export default function MyActivityPage() {
                       ariaLabel="Filter reservations by status"
                       value={reservationStatusFilter}
                       onChange={setReservationStatusFilter}
-                      options={[
-                        { value: "all", label: "All Reservations" },
-                        { value: "confirmed", label: "Confirmed" },
-                        { value: "processing", label: "Processing" },
-                        { value: "cancelled", label: "Cancelled" },
-                      ]}
+                      options={reservationFilterOptions}
                     />
                   </div>
 

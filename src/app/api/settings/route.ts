@@ -25,6 +25,8 @@ export async function GET() {
       acceptDiningReservations: settings.acceptDiningReservations,
       diningDurations: diningDropdowns.diningDurations,
       seatingPreferences: diningDropdowns.seatingPreferences,
+      orderStatusFilters: diningDropdowns.orderStatusFilters,
+      reservationStatusFilters: diningDropdowns.reservationStatusFilters,
     });
   } catch (error) {
     console.error("Public settings get error:", error);
