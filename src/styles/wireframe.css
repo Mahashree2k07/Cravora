@@ -8489,3 +8489,287 @@ body {
     padding: 0 10px;
   }
 }
+
+/* MOBILE MENU (hamburger dropdown): floating card, dimmed page behind,
+   separated rows with arrows, clear active state. */
+.mobile-nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 255;
+    background: rgba(37, 39, 31, 0.45);
+    animation: mobile-nav-fade 0.18s ease;
+  }
+
+  .mobile-nav-drawer {
+    z-index: 260;
+    left: auto;
+    right: 12px;
+    width: min(190px, calc(100vw - 48px));
+    top: calc(100% + 8px);
+    padding: 6px;
+    border: 1px solid #E5DED2;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 40px rgba(37, 39, 31, 0.22);
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    animation: mobile-nav-slide 0.22s ease;
+  }
+
+  .mobile-nav-drawer .mobile-nav-links {
+    width: auto;
+    gap: 0;
+  }
+
+  .mobile-nav-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border-bottom: 1px solid #F0EAE0;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #25271F;
+  }
+
+  .mobile-nav-links a:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-nav-links a::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid #B9AFA2;
+    border-right: 2px solid #B9AFA2;
+    transform: rotate(45deg);
+    margin-right: 4px;
+  }
+
+  .mobile-nav-links a:hover,
+  .mobile-nav-links a:active {
+    background: #F5F1E9;
+  }
+
+  .mobile-nav-links a.active {
+    background: #F5E9E1;
+    color: #A45B3C;
+    font-weight: 700;
+    border-radius: 10px;
+    border-bottom-color: transparent;
+  }
+
+  .mobile-nav-links a.active::after {
+    border-color: #A45B3C;
+  }
+}
+
+@keyframes mobile-nav-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mobile-nav-slide {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================================================
+   ORDER PAGE ON PHONES
+   - search + a single "Filters" button instead of four stacked
+     dropdowns (the filter panel opens on tap)
+   - filter bar no longer sticks to the top (it covered half the screen)
+   - dish cards in a compact 2-column grid
+   ========================================================= */
+.menu-filters-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-page .menu-filter-section {
+    position: static;
+    top: auto;
+    box-shadow: none;
+    padding: 10px 0 8px;
+  }
+
+  .menu-page .menu-filter-top-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  /* search row first, filter panel below it */
+  .menu-page .menu-search-compact {
+    order: 1;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .menu-page .menu-search-compact input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .menu-page .menu-filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #DCC9B3;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #25271F;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .menu-page .menu-filters-toggle[aria-expanded="true"] {
+    border-color: #A45B3C;
+    color: #A45B3C;
+  }
+
+  .menu-page .menu-filters-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #A45B3C;
+    color: #FFFFFF;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .menu-page .menu-filter-collapsible {
+    display: none !important;
+  }
+
+  .menu-page .menu-dropdown-filters.menu-filter-collapsible.open {
+    order: 2;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .menu-page .dietary-filter-row.menu-filter-collapsible.open {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  /* dish cards: 2 per row, compact */
+  .menu-page .menu-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .menu-page .menu-item-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+  }
+
+  .menu-page .menu-item-card .menu-item-image,
+  .menu-page .menu-item-image {
+    height: 112px !important;
+  }
+
+  .menu-page .menu-item-card .menu-item-content,
+  .menu-page .menu-item-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 10px !important;
+  }
+
+  .menu-page .menu-card-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 4px;
+  }
+
+  .menu-page .menu-card-title-row h3,
+  .menu-page .menu-item-content h3 {
+    font-size: 14px !important;
+    line-height: 1.25;
+    margin: 0 !important;
+  }
+
+  .menu-page .menu-card-title-row .menu-item-price {
+    font-size: 13px;
+  }
+
+  .menu-page .menu-item-card .menu-item-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 0 !important;
+    margin: 0 0 6px !important;
+    font-size: 11px !important;
+    line-height: 1.35;
+  }
+
+  .menu-page .menu-item-card .menu-item-dietary {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    max-height: 22px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .menu-page .menu-item-card .menu-item-dietary span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 9px !important;
+    padding: 2px 6px !important;
+  }
+
+  .menu-page .menu-card-bottom-row {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 6px;
+  }
+
+  .menu-page .menu-item-spice {
+    font-size: 10px;
+  }
+
+  .menu-page .menu-item-card .add-to-cart-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  .menu-page .menu-item-card .signature-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+}

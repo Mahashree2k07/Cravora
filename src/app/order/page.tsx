@@ -80,6 +80,7 @@ export default function OrderPage() {
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState(emptyFilters);
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   
 useEffect(() => {
@@ -219,6 +220,13 @@ useEffect(() => {
       );
     });
   }, [menuItems, search, filters]);
+
+  const activeFilterCount =
+    filters.cuisine.length +
+    filters.course.length +
+    filters.spice.length +
+    filters.mood.length +
+    filters.dietary.length;
 
   function toggleFilter(key: FilterKey, value: string) {
     setFilters((current) => {
@@ -497,7 +505,11 @@ return (
         <section className="menu-filter-section">
           <div className="container">
             <div className="menu-filter-top-row">
-              <div className="menu-dropdown-filters">
+              <div
+                className={`menu-dropdown-filters menu-filter-collapsible${
+                  filtersOpen ? " open" : ""
+                }`}
+              >
                 {taxonomies && (
                   <>
                     {renderFilter(
@@ -534,10 +546,27 @@ return (
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                 />
+                <button
+                  type="button"
+                  className="menu-filters-toggle"
+                  aria-expanded={filtersOpen}
+                  onClick={() => setFiltersOpen((open) => !open)}
+                >
+                  Filters
+                  {activeFilterCount > 0 && (
+                    <span className="menu-filters-count">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
               </div>
             </div>
 
-            <div className="dietary-filter-row">
+            <div
+              className={`dietary-filter-row menu-filter-collapsible${
+                filtersOpen ? " open" : ""
+              }`}
+            >
               <h3>Dietary:</h3>
 
               <div className="dietary-options">

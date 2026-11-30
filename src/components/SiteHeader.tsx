@@ -114,6 +114,14 @@ export function SiteHeader({
       </div>
 
       {menuOpen && (
+        <div
+          className="mobile-nav-backdrop"
+          aria-hidden="true"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
+      {menuOpen && (
         <nav
           id="mobile-site-nav"
           className="mobile-nav-drawer"

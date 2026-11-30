@@ -1567,3 +1567,20 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Ops mobile menu: slim panel that slides in from the right (matches the customer site menu) */
+@media (max-width: 860px) {
+  .ops-sidebar {
+    left: auto;
+    right: 0;
+    width: 210px;
+    min-width: 210px;
+    max-width: 80vw;
+    transform: translateX(100%);
+    box-shadow: -8px 0 28px rgba(37, 39, 31, 0.28);
+  }
+
+  .ops-sidebar.open {
+    transform: translateX(0);
+  }
+}
